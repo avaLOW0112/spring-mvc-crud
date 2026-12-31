@@ -5,12 +5,23 @@
 <h1 th:text="${user.id == null} ? 'New user' : 'Edit user'"></h1>
 <form th:action="@{/users/save}" th:object="${user}" method="post">
     <input type="hidden" th:field="*{id}">
-    <p>First name: <input type="text" th:field="*{firstName}">
-        <span style="color:red" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></span></p>
-    <p>Last name: <input type="text" th:field="*{lastName}">
-        <span style="color:red" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></span></p>
-    <p>Email: <input type="text" th:field="*{email}">
-        <span style="color:red" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span></p>
+    <table>
+        <tr>
+            <td><label for="firstName">First name:</label></td>
+            <td><input type="text" th:field="*{firstName}"></td>
+            <td><span style="color:red" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></span></td>
+        </tr>
+        <tr>
+            <td><label for="lastName">Last name:</label></td>
+            <td><input type="text" th:field="*{lastName}"></td>
+            <td><span style="color:red" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></span></td>
+        </tr>
+        <tr>
+            <td><label for="email">Email:</label></td>
+            <td><input type="text" th:field="*{email}"></td>
+            <td><span style="color:red" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span></td>
+        </tr>
+    </table>
     <button type="submit">Save</button>
     <a th:href="@{/users}">Cancel</a>
 </form>
